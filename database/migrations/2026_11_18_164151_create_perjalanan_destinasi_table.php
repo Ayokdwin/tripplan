@@ -13,9 +13,12 @@ return new class extends Migration
     {
         Schema::create('perjalanan_destinasi', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_perjalana')->constrained('perjalanan')->onDelete('cascade');
-            $table->foreignId('id_destinasi')->constrained('destinasi')->onDelete('cascade');
+            $table->foreignId('perjalanan_id')->constrained('perjalanan')->cascadeOnDelete();
+            $table->foreignId('destinasi_id')->constrained('destinasi')->cascadeOnDelete();
+            $table->unsignedSmallInteger('urutan')->default(1);
             $table->timestamps();
+
+            $table->unique(['perjalanan_id', 'destinasi_id']); 
         });
     }
 

@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('itinerary', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_perjalanan')->constrained('perjalanan')->onDelete('cascade');
+            $table->foreignId('perjalanan_id')->unique()->constrained('perjalanan')->cascadeOnDelete();
             $table->date('dibuat_pada');
+            $table->text('catatan')->nullable();
             $table->timestamps();
         });
     }

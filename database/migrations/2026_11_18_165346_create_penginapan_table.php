@@ -13,12 +13,12 @@ return new class extends Migration
     {
         Schema::create('penginapan', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('kota_id')->constrained('kota')->onDelete('cascade');
+            $table->foreignId('kota_id')->constrained('kota')->restrictOnDelete();  
             $table->string('nama');
             $table->string('alamat');
             $table->decimal('latitude', 10, 7);
             $table->decimal('longitude', 10, 7);
-            $table->string('fasilitas');
+            $table->text('fasilitas');
             $table->string('foto')->nullable();
             $table->timestamps();
         });

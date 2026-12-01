@@ -13,14 +13,17 @@ return new class extends Migration
     {
         Schema::create('itinerary_item', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('id_itinerary')->constrained('itinerary')->onDelete('cascade');
-            $table->foreignId('id_destinasi')->constrained('destinasi')->onDelete('cascade');
-            $table->integer('urutan');
-            $table->integer('hari_ke');
+            $table->foreignId('itinerary_id')->constrained('itinerary')->cascadeOnDelete();
+            $table->foreignId('destinasi_id')->constrained('destinasi')->cascadeOnDelete();
+            $table->unsignedTinyInteger('hari_ke')->nullable();  
+            $table->unsignedTinyInteger('urutan')->nullable();
             $table->time('jam_mulai')->nullable();
             $table->time('jam_selesai')->nullable();
             $table->decimal('jarak_dari_sebelumnya', 10, 2)->nullable();
+            $table->boolean('terjadwal')->default(true);
             $table->timestamps();
+
+            $table->unique(['itinerary_id', 'destinasi_id']);
         });
     }
 
