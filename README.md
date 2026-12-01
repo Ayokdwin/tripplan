@@ -197,12 +197,12 @@ Contoh: `feat: tambah impor destinasi dari CSV`.
 
 ## Tim
 
-| Nama | NIM | Peran |
-|---|---|---|
-| Ahdan Abde Rifai | 245610028 | [...] |
-| Ayok Dwi Nugroho | 245610040 | [...] |
+| Nama | NIM |
+|---|---|
+| Ahdan Abde Rifai | 245610028 | 
+| Ayok Dwi Nugroho | 245610040 | 
 
-Dosen pengampu: Robby Cokro Buwono.
+Dosen pengampu: Robby Cokro Buwono, S.Kom., M.Kom.
 
 ## Catatan
 
