@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Cari penginapan | TripPlan')
+@section('judul', 'Cari penginapan - TripPlan')
 
 @section('konten')
     @php
@@ -13,14 +13,19 @@
         ];
     @endphp
 
-    <a href="{{ route('perjalanan.tempat', $perjalanan) }}" class="text-xs text-gray-500 hover:text-terakota">
-        &larr; {{ $perjalanan->judul }}
-    </a>
+    <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+            <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Cari tempat menginap</h1>
+            <p class="mt-2 text-sm text-gray-500">Pilih penginapan untuk perjalananmu.</p>
+        </div>
 
-    <div class="mt-2">
-        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Cari tempat menginap</h1>
-        <p class="mt-2 text-sm text-gray-500">Bandingkan pilihan penginapan untuk perjalanan Anda.</p>
+        <a href="{{ Route::has('booking.index') ? route('booking.index') : '#' }}"
+            class="inline-flex h-11 items-center rounded-xl border border-gray-200 bg-white px-5 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+            Pengajuan booking saya
+        </a>
     </div>
+
+    @include('perjalanan._tab', ['aktif' => 'penginapan'])
 
     @if ($galat)
         <div class="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert">{{ $galat }}
@@ -96,8 +101,7 @@
         </div>
     @else
         @if ($tempat->isNotEmpty())
-            <p class="mt-2 text-xs text-gray-500">Diurutkan dari yang terdekat ke {{ $tempat->count() }} tempat kunjungan
-                Anda.</p>
+            <p class="mt-2 text-xs text-gray-500">Diurutkan dari yang terdekat ke {{ $tempat->count() }} tempat kunjunganmu.</p>
         @endif
 
         <div class="mt-4 space-y-4">

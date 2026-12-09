@@ -39,12 +39,12 @@ class DestinasiController extends Controller
             ->pluck('n', 'destinasi_id');
 
         return view('admin.destinasi.index', [
-            'daftar'       => $daftar,
-            'dipakai'      => $dipakai,
-            'q'            => $q,
-            'kotaId'       => $kotaId,
-            'kategori'     => $kategori,
-            'daftarKota'   => Kota::orderBy('nama_kota')->get(['id', 'nama_kota']),
+            'daftar' => $daftar,
+            'dipakai' => $dipakai,
+            'q' => $q,
+            'kotaId' => $kotaId,
+            'kategori' => $kategori,
+            'daftarKota' => Kota::orderBy('nama_kota')->get(['id', 'nama_kota']),
             'daftarKategori' => $this->daftarKategori(),
         ]);
     }
@@ -52,8 +52,8 @@ class DestinasiController extends Controller
     public function create(): View
     {
         return view('admin.destinasi.form', [
-            'destinasi'      => new Destinasi(),
-            'daftarKota'     => Kota::orderBy('nama_kota')->get(['id', 'nama_kota']),
+            'destinasi' => new Destinasi,
+            'daftarKota' => Kota::orderBy('nama_kota')->get(['id', 'nama_kota']),
             'daftarKategori' => $this->daftarKategori(),
         ]);
     }
@@ -62,8 +62,8 @@ class DestinasiController extends Controller
     {
         $data = $this->validasi($request);
 
-        if ($request->hasFile('gambar')) { // OPSIONAL
-            $data['gambar'] = 'storage/' . $request->file('gambar')->store('destinasi', 'public');
+        if ($request->hasFile('foto')) { // OPSIONAL
+            $data['foto'] = 'storage/'.$request->file('foto')->store('destinasi', 'public');
         }
 
         $destinasi = Destinasi::create($data);
@@ -75,8 +75,8 @@ class DestinasiController extends Controller
     public function edit(Destinasi $destinasi): View
     {
         return view('admin.destinasi.form', [
-            'destinasi'      => $destinasi,
-            'daftarKota'     => Kota::orderBy('nama_kota')->get(['id', 'nama_kota']),
+            'destinasi' => $destinasi,
+            'daftarKota' => Kota::orderBy('nama_kota')->get(['id', 'nama_kota']),
             'daftarKategori' => $this->daftarKategori(),
         ]);
     }
@@ -85,11 +85,11 @@ class DestinasiController extends Controller
     {
         $data = $this->validasi($request);
 
-        if ($request->hasFile('gambar')) { // OPSIONAL
-            $this->hapusBerkas($destinasi->gambar);
-            $data['gambar'] = 'storage/' . $request->file('gambar')->store('destinasi', 'public');
+        if ($request->hasFile('foto')) { // OPSIONAL
+            $this->hapusBerkas($destinasi->foto);
+            $data['foto'] = 'storage/'.$request->file('foto')->store('destinasi', 'public');
         } else {
-            unset($data['gambar']); // pertahankan gambar lama
+            unset($data['foto']); // pertahankan gambar lama
         }
 
         $destinasi->update($data);
@@ -101,7 +101,7 @@ class DestinasiController extends Controller
     public function destroy(Destinasi $destinasi): RedirectResponse
     {
         $nama = $destinasi->nama;
-        $gambar = $destinasi->gambar;
+        $foto = $destinasi->foto;
 
         try {
             $destinasi->delete();
@@ -111,7 +111,7 @@ class DestinasiController extends Controller
             ]);
         }
 
-        $this->hapusBerkas($gambar);
+        $this->hapusBerkas($foto);
 
         return redirect()->route('destinasi.index')
             ->with('status', "Destinasi {$nama} dihapus.");
@@ -121,44 +121,44 @@ class DestinasiController extends Controller
     private function validasi(Request $request): array
     {
         return $request->validate([
-            'nama'             => ['required', 'string', 'max:150'],
-            'kota_id'          => ['required', 'integer', Rule::exists('kota', 'id')],
-            'kategori'         => ['required', 'string', 'max:50'],
-            'deskripsi'        => ['nullable', 'string', 'max:2000'], // OPSIONAL
-            'latitude'         => ['required', 'numeric', 'between:-90,90'],
-            'longitude'        => ['required', 'numeric', 'between:-180,180'],
-            'harga_tiket'      => ['required', 'integer', 'min:0', 'max:100000000'],
-            'jam_buka'         => ['required', 'date_format:H:i'],
-            'jam_tutup'        => ['required', 'date_format:H:i', 'after:jam_buka'],
+            'nama' => ['required', 'string', 'max:150'],
+            'kota_id' => ['required', 'integer', Rule::exists('kota', 'id')],
+            'kategori' => ['required', 'string', 'max:50'],
+            'deskripsi' => ['nullable', 'string', 'max:2000'], // OPSIONAL
+            'latitude' => ['required', 'numeric', 'between:-90,90'],
+            'longitude' => ['required', 'numeric', 'between:-180,180'],
+            'harga_tiket' => ['required', 'integer', 'min:0', 'max:100000000'],
+            'jam_buka' => ['required', 'date_format:H:i'],
+            'jam_tutup' => ['required', 'date_format:H:i', 'after:jam_buka'],
             'durasi_kunjungan' => ['required', 'integer', 'between:5,720'],
-            'rating'           => ['required', 'numeric', 'between:0,5'],
-            'gambar'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'], // OPSIONAL
+            'rating' => ['required', 'numeric', 'between:0,5'],
+            'foto' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'], // OPSIONAL
         ], [
-            'nama.required'             => 'Nama destinasi wajib diisi.',
-            'kota_id.required'          => 'Pilih kota destinasi.',
-            'kota_id.exists'            => 'Kota yang dipilih tidak valid.',
-            'kategori.required'         => 'Kategori wajib diisi.',
-            'latitude.required'         => 'Latitude wajib diisi.',
-            'latitude.numeric'          => 'Latitude harus berupa angka.',
-            'latitude.between'          => 'Latitude harus antara -90 dan 90.',
-            'longitude.required'        => 'Longitude wajib diisi.',
-            'longitude.numeric'         => 'Longitude harus berupa angka.',
-            'longitude.between'         => 'Longitude harus antara -180 dan 180.',
-            'harga_tiket.required'      => 'Harga tiket wajib diisi (isi 0 bila gratis).',
-            'harga_tiket.integer'       => 'Harga tiket harus berupa bilangan bulat.',
-            'harga_tiket.min'           => 'Harga tiket tidak boleh negatif.',
-            'jam_buka.required'         => 'Jam buka wajib diisi.',
-            'jam_buka.date_format'      => 'Format jam buka harus JJ:MM.',
-            'jam_tutup.required'        => 'Jam tutup wajib diisi.',
-            'jam_tutup.date_format'     => 'Format jam tutup harus JJ:MM.',
-            'jam_tutup.after'           => 'Jam tutup harus setelah jam buka.',
+            'nama.required' => 'Nama destinasi wajib diisi.',
+            'kota_id.required' => 'Pilih kota destinasi.',
+            'kota_id.exists' => 'Kota yang dipilih tidak valid.',
+            'kategori.required' => 'Kategori wajib diisi.',
+            'latitude.required' => 'Latitude wajib diisi.',
+            'latitude.numeric' => 'Latitude harus berupa angka.',
+            'latitude.between' => 'Latitude harus antara -90 dan 90.',
+            'longitude.required' => 'Longitude wajib diisi.',
+            'longitude.numeric' => 'Longitude harus berupa angka.',
+            'longitude.between' => 'Longitude harus antara -180 dan 180.',
+            'harga_tiket.required' => 'Harga tiket wajib diisi (isi 0 bila gratis).',
+            'harga_tiket.integer' => 'Harga tiket harus berupa bilangan bulat.',
+            'harga_tiket.min' => 'Harga tiket tidak boleh negatif.',
+            'jam_buka.required' => 'Jam buka wajib diisi.',
+            'jam_buka.date_format' => 'Format jam buka harus JJ:MM.',
+            'jam_tutup.required' => 'Jam tutup wajib diisi.',
+            'jam_tutup.date_format' => 'Format jam tutup harus JJ:MM.',
+            'jam_tutup.after' => 'Jam tutup harus setelah jam buka.',
             'durasi_kunjungan.required' => 'Durasi kunjungan wajib diisi.',
-            'durasi_kunjungan.between'  => 'Durasi kunjungan harus 5 sampai 720 menit.',
-            'rating.required'           => 'Rating wajib diisi.',
-            'rating.between'            => 'Rating harus antara 0 dan 5.',
-            'gambar.image'              => 'Berkas harus berupa gambar.',
-            'gambar.mimes'              => 'Format gambar harus JPG, PNG, atau WebP.',
-            'gambar.max'                => 'Ukuran gambar maksimal 2 MB.',
+            'durasi_kunjungan.between' => 'Durasi kunjungan harus 5 sampai 720 menit.',
+            'rating.required' => 'Rating wajib diisi.',
+            'rating.between' => 'Rating harus antara 0 dan 5.',
+            'foto.image' => 'Berkas harus berupa gambar.',
+            'foto.mimes' => 'Format gambar harus JPG, PNG, atau WebP.',
+            'foto.max' => 'Ukuran gambar maksimal 2 MB.',
         ]);
     }
 

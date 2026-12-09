@@ -25,12 +25,12 @@
     <div class="min-w-0 flex-1">
         <p class="truncate text-sm font-semibold text-gray-900">{{ $d->nama }}</p>
         <p class="truncate text-xs text-gray-500">
-            {{ $d->kategori }} &bull; {{ $d->durasi_kunjungan }} mnt
+            {{ $d->kategori }}, {{ $d->durasi_kunjungan }} mnt
             @if ($item->terjadwal)
-                &bull; {{ $jam($item->jam_mulai) }}–{{ $jam($item->jam_selesai) }}
+                , {{ $jam($item->jam_mulai) }}–{{ $jam($item->jam_selesai) }}
             @endif
             @if (!$pertama && $menitTempuh !== null && $item->terjadwal)
-                &bull; ± {{ number_format($item->jarak_dari_sebelumnya, 1, ',', '.') }} km ({{ $menitTempuh }} mnt)
+                , ± {{ number_format($item->jarak_dari_sebelumnya, 1, ',', '.') }} km ({{ $menitTempuh }} mnt)
             @endif
         </p>
         <p class="text-[11px] text-gray-400">Buka {{ substr($d->jam_buka, 0, 5) }}–{{ substr($d->jam_tutup, 0, 5) }}

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Beranda | TripPlan')
+@section('judul', 'Beranda - TripPlan')
 
 @section('konten')
 
@@ -11,11 +11,11 @@
                 Sedikit rencana. Banyak cerita.
             </p>
             <h1 class="mt-5 text-5xl font-extrabold tracking-tight text-gray-900">
-                Rencanakan <span class="text-terakota">petualanganmu</span>
+                Mau liburan ke <span class="text-terakota">mana?</span>
             </h1>
             <p class="mt-4 text-gray-500">Temukan destinasi dan susun perjalanan dalam satu tempat.</p>
 
-            <form method="GET" action=""
+            <form method="GET" action="{{ route('perjalanan.preferensi') }}"
                 class="mt-8 grid gap-4 rounded-2xl bg-white p-3 sm:grid-cols-2 xl:grid-cols-[1.2fr_1fr_0.8fr_auto] xl:items-end">
 
                 {{-- Kota tujuan --}}
@@ -78,7 +78,7 @@
                         <circle cx="11" cy="11" r="8" />
                         <path d="m21 21-4.3-4.3" />
                     </svg>
-                    Cari perjalanan
+                    Mulai rencanakan
                 </button>
             </form>
 
@@ -97,7 +97,10 @@
     <section class="mt-10">
         <div class="flex items-end justify-between">
             <h2 class="text-2xl font-bold tracking-tight text-gray-900">Kota untuk perjalananmu</h2>
-            <a href="" class="text-sm font-semibold text-terakota hover:underline">Jelajahi kota tersedia &rarr;</a>
+            @if ($kota->count() > 4)
+                <a href="{{ route('kota.index') }}"
+                    class="text-sm font-semibold text-terakota hover:underline">Jelajahi semua kota &rarr;</a>
+            @endif
         </div>
 
         <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

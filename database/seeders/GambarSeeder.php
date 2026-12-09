@@ -14,7 +14,7 @@ class GambarSeeder extends Seeder
     public function run(): void
     {
         $this->isi(Kota::all(), 'nama_kota', 'gambar', 'images/kota');
-        $this->isi(Destinasi::all(), 'nama', 'gambar', 'images/destinasi');
+        $this->isi(Destinasi::all(), 'nama', 'foto', 'images/destinasi');
         $this->isi(Penginapan::all(), 'nama', 'foto', 'images/penginapan');
     }
 
@@ -22,7 +22,7 @@ class GambarSeeder extends Seeder
     {
         foreach ($daftar as $model) {
             foreach (['jpg', 'jpeg', 'webp', 'png'] as $ekstensi) {
-                $path = $folder . '/' . Str::slug($model->$sumber) . '.' . $ekstensi;
+                $path = $folder.'/'.Str::slug($model->$sumber).'.'.$ekstensi;
 
                 if (file_exists(public_path($path))) {
                     $model->forceFill([$kolom => $path])->save();

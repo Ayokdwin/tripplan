@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Rekomendasi perjalanan | TripPlan')
+@section('judul', 'Rekomendasi perjalanan - TripPlan')
 
 @section('konten')
     @php
@@ -18,9 +18,9 @@
     @endphp
 
     <div>
-        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Rekomendasi perjalanan Anda</h1>
+        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Rekomendasi untukmu</h1>
         <p class="mt-2 text-sm text-gray-500">
-            Destinasi di {{ $perjalanan->kota->nama_kota }} sesuai minat dan anggaran tiket Anda.
+            Tempat di {{ $perjalanan->kota->nama_kota }} yang sesuai minat dan bujet tiketmu.
         </p>
     </div>
 
@@ -173,7 +173,7 @@
     {{-- ===== Penutup ===== --}}
     <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
         <p class="text-xs text-gray-500">
-            Rekomendasi berdasarkan kota, tanggal, minat, dan anggaran tiket pilihan Anda.
+            Rekomendasi berdasarkan kota, tanggal, minat, dan bujet tiket pilihanmu.
         </p>
 
         @if (count($terpilih) > 0)

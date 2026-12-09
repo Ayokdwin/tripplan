@@ -22,6 +22,8 @@
         <p class="mt-2 text-sm text-gray-500">Lihat informasi penginapan dan bandingkan pilihan kamar.</p>
     </div>
 
+    @include('perjalanan._tab', ['aktif' => 'penginapan'])
+
     @if ($galat)
         <div class="mt-5 rounded-xl bg-red-50 px-4 py-3 text-sm font-medium text-red-800" role="alert">{{ $galat }}
         </div>
@@ -60,7 +62,7 @@
 
                     @if ($jarakRata !== null)
                         <p class="mt-5 text-xs text-gray-500">
-                            ± {{ number_format($jarakRata, 1, ',', '.') }} km (rata-rata) dari tempat kunjungan Anda.
+                            ± {{ number_format($jarakRata, 1, ',', '.') }} km (rata-rata) dari tempat kunjunganmu.
                         </p>
                     @endif
                 </div>
@@ -98,7 +100,7 @@
         <aside class="rounded-2xl bg-white p-6 lg:sticky lg:top-24">
             <h2 class="text-xl font-bold tracking-tight text-gray-900">Perkiraan biaya penginapan</h2>
             <p class="mt-1 text-xs text-gray-500">
-                {{ $rentang }} &bull; {{ $malam }} malam &bull; {{ $tamu }} tamu
+                {{ $rentang }}, {{ $malam }} malam, {{ $tamu }} tamu
             </p>
 
             <div class="mt-6 border-b border-gray-200 pb-6">

@@ -76,10 +76,10 @@
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
             </svg>
-            {{ $p->rentang_tanggal }} &bull; {{ $p->jumlah_hari }} hari
+            {{ $p->rentang_tanggal }}, {{ $p->jumlah_hari }} hari
         </p>
         <p class="mt-1 pl-6 text-xs text-gray-500">
-            {{ $p->destinasi_count }} tempat &bull;
+            {{ $p->destinasi_count }} tempat,
             {{ $p->itinerary_exists ? 'Sudah dijadwalkan' : 'Belum dijadwalkan' }}
         </p>
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', $perjalanan->judul . ' | TripPlan')
+@section('judul', $perjalanan->judul . ' - TripPlan')
 
 @push('styles')
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -32,7 +32,7 @@
     <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
             <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">{{ $perjalanan->judul }}</h1>
-            <p class="mt-2 text-sm text-gray-500">{{ $rentang }} &bull; {{ $perjalanan->jumlah_hari }} hari</p>
+            <p class="mt-2 text-sm text-gray-500">{{ $rentang }}, {{ $perjalanan->jumlah_hari }} hari</p>
         </div>
 
         <span id="status-simpan" class="rounded-full bg-hijau-muda px-3 py-1 text-xs font-semibold text-hijau" role="status">
@@ -142,8 +142,27 @@
 
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-gray-900">{{ $d->nama }}</p>
-                            <p class="truncate text-xs text-gray-500">{{ $d->kategori }} &bull; Geser untuk mengatur</p>
+                            <p class="truncate text-xs text-gray-500">{{ $d->kategori }}, geser untuk mengatur</p>
                         </div>
+
+                        @php
+                            $tujuanMaps =
+                                $d->latitude !== null && $d->longitude !== null
+                                    ? $d->latitude . ',' . $d->longitude
+                                    : $d->nama;
+                        @endphp
+                        <a href="https://www.google.com/maps/dir/?api=1&destination={{ urlencode($tujuanMaps) }}"
+                            target="_blank" rel="noopener noreferrer" draggable="false"
+                            class="rounded-lg p-2 text-hijau hover:bg-hijau-muda"
+                            title="Buka rute ke {{ $d->nama }} di Google Maps"
+                            aria-label="Buka rute ke {{ $d->nama }} di Google Maps">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" />
+                                <line x1="9" x2="9" y1="3" y2="18" />
+                                <line x1="15" x2="15" y1="6" y2="21" />
+                            </svg>
+                        </a>
 
                         <a href="{{ Route::has('perjalanan.rencana') ? route('perjalanan.rencana', $perjalanan) : '#' }}"
                             class="rounded-lg p-2 text-terakota hover:bg-orange-50" title="Susun di rencana harian"
@@ -184,7 +203,7 @@
         </section>
 
         {{-- ===== Panel kanan: peta ===== --}}
-        <section class="relative overflow-hidden rounded-2xl border border-gray-200 bg-white">
+        <section class="relative z-0 overflow-hidden rounded-2xl border border-gray-200 bg-white">
             <div id="peta" class="h-[420px] w-full lg:h-[610px]" role="img"
                 aria-label="Peta tempat kunjungan {{ $perjalanan->kota->nama_kota }}"> </div>
 
@@ -220,7 +239,52 @@
             }).addTo(peta);
 
             const lapisan = L.layerGroup().addTo(peta);
+            const lapisanRute = L.layerGroup().addTo(peta);
             const daftar = document.getElementById('daftar-tempat');
+            let pengontrolRute = null;
+
+            function gambarRute(koordinat) {
+                if (pengontrolRute) {
+                    pengontrolRute.abort();
+                }
+                lapisanRute.clearLayers();
+
+                if (koordinat.length < 2) return;
+
+                pengontrolRute = new AbortController();
+                const titikRute = koordinat.map(function(k) {
+                    return k[1] + ',' + k[0];
+                }).join(';');
+
+                fetch('https://router.project-osrm.org/route/v1/driving/' + titikRute + '?overview=full&geometries=geojson', {
+                    signal: pengontrolRute.signal
+                })
+                    .then(function(res) {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(function(data) {
+                        if (!data.routes || !data.routes[0] || !data.routes[0].geometry) {
+                            throw new Error('Rute tidak ditemukan');
+                        }
+                        L.geoJSON(data.routes[0].geometry, {
+                            style: {
+                                color: '#C95240',
+                                weight: 4,
+                                opacity: 0.85
+                            }
+                        }).addTo(lapisanRute);
+                    })
+                    .catch(function(err) {
+                        if (err.name === 'AbortError') return;
+                        // Fallback ke garis lurus jika layanan routing gagal atau offline.
+                        L.polyline(koordinat, {
+                            color: '#C95240',
+                            weight: 2,
+                            dashArray: '6 6'
+                        }).addTo(lapisanRute);
+                    });
+            }
 
             // ---------- Gambar penanda + garis ----------
             function gambarPeta(urutanId) {
@@ -249,13 +313,7 @@
                     koordinat.push([t.lat, t.lng]);
                 });
 
-                if (koordinat.length > 1) {
-                    L.polyline(koordinat, {
-                        color: '#C95240',
-                        weight: 2,
-                        dashArray: '6 6'
-                    }).addTo(lapisan);
-                }
+                gambarRute(koordinat);
                 if (koordinat.length) {
                     peta.fitBounds(L.latLngBounds(koordinat), {
                         padding: [60, 60],

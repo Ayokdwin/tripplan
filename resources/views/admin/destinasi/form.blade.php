@@ -155,15 +155,15 @@
 
         {{-- OPSIONAL --}}
         <div>
-            <label for="gambar" class="mb-1.5 block text-xs font-semibold text-gray-800">Foto <span
+            <label for="foto" class="mb-1.5 block text-xs font-semibold text-gray-800">Foto <span
                     class="font-normal text-gray-500">(opsional, maks. 2 MB)</span></label>
-            @if ($ubah && $destinasi->gambar)
-                <img src="{{ asset($destinasi->gambar) }}" alt="Foto {{ $destinasi->nama }}"
+            @if ($ubah && $destinasi->foto)
+                <img src="{{ asset($destinasi->foto) }}" alt="Foto {{ $destinasi->nama }}"
                     class="mb-3 h-28 w-48 rounded-xl object-cover">
             @endif
-            <input type="file" id="gambar" name="gambar" accept="image/png,image/jpeg,image/webp"
+            <input type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/webp"
                 class="block w-full text-sm text-gray-600 file:mr-4 file:h-11 file:rounded-xl file:border-0 file:bg-hijau-muda file:px-5 file:text-sm file:font-semibold file:text-hijau">
-            @error('gambar')
+            @error('foto')
                 <p class="mt-1.5 text-xs text-red-600">{{ $message }}</p>
             @enderror
             @if ($ubah)

@@ -16,7 +16,7 @@
             </div>
         </div>
 
-        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-500">
+        <!-- <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-500">
             <li><a href="{{ route('home') }}" class="hover:text-terakota">Beranda</a></li>
             <li><a href="{{ Route::has('destinasi.index') ? route('destinasi.index') : '#' }}"
                     class="hover:text-terakota">Jelajahi</a></li>
@@ -24,11 +24,10 @@
                 <li><a href="{{ Route::has('perjalanan.index') ? route('perjalanan.index') : '#' }}"
                         class="hover:text-terakota">Perjalanan saya</a></li>
             @endauth
-        </ul>
+        </ul> -->
 
         <div class="text-xs text-gray-500 md:text-right">
             <p>&copy; {{ date('Y') }} TRIPPLAN &middot; Semua rencana dalam satu tempat.</p>
-            <p class="mt-1">Pemesanan penginapan bersifat simulasi, tanpa pembayaran.</p>
         </div>
     </div>
 </footer>

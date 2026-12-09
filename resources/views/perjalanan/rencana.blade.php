@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Rencana harian | ' . $perjalanan->judul)
+@section('judul', 'Rencana harian - ' . $perjalanan->judul)
 
 @section('konten')
     @php
@@ -35,7 +35,7 @@
     <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
             <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">{{ $perjalanan->judul }}</h1>
-            <p class="mt-2 text-sm text-gray-500">Rencana perjalanan harian Anda</p>
+            <p class="mt-2 text-sm text-gray-500">Jadwal harian perjalananmu</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3">
@@ -215,7 +215,7 @@
                             <rect x="3" y="4" width="18" height="18" rx="2" />
                             <path d="M16 2v4M8 2v4M3 10h18" />
                         </svg>
-                        {{ $rentang }} &bull; {{ $perjalanan->jumlah_hari }} hari
+                        {{ $rentang }}, {{ $perjalanan->jumlah_hari }} hari
                     </p>
 
                     <div class="mt-4 rounded-xl bg-orange-50 p-4">

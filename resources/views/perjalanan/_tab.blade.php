@@ -1,6 +1,5 @@
 @php
     $tab = [
-        ['kunci' => 'ringkasan',  'label' => 'Ringkasan',            'route' => 'perjalanan.dashboard'],
         ['kunci' => 'tempat',     'label' => 'Tempat kunjungan',     'route' => 'perjalanan.tempat'],
         ['kunci' => 'rencana',    'label' => 'Rencana harian',       'route' => 'perjalanan.rencana'],
         ['kunci' => 'penginapan', 'label' => 'Penginapan & booking', 'route' => 'penginapan'],

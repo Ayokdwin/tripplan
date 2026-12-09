@@ -3,11 +3,6 @@
 @section('judul', 'Ringkasan | TripPlan')
 
 @section('konten')
-    <div class="grid gap-8 lg:grid-cols-[220px_1fr]">
-
-        <x-sidebar-pengguna aktif="ringkasan" />
-
-        <div class="min-w-0">
             {{-- Sapaan --}}
             <div class="flex flex-wrap items-start justify-between gap-4">
                 <div>
@@ -81,6 +76,4 @@
                     </a>
                 @endforeach
             </div>
-        </div>
-    </div>
 @endsection

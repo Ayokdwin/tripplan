@@ -1,8 +1,8 @@
 @extends('layouts.auth')
 
-@section('judul', 'Daftar | TripPlan')
+@section('judul', 'Daftar - TripPlan')
 @section('judul-panel', 'Buka ruang untuk kenangan baru.')
-@section('subjudul-panel', 'Satu tempat untuk setiap petualangan.')
+@section('subjudul-panel', 'Semua rencana liburanmu di satu tempat.')
 
 @section('formulir')
     @php
@@ -12,7 +12,7 @@
     @endphp
 
     <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Buat akun TripPlan</h1>
-    <p class="mt-2 text-sm text-gray-500">Mulai susun perjalanan impianmu.</p>
+    <p class="mt-2 text-sm text-gray-500">Susun rencana liburanmu dari sini.</p>
 
     <form method="POST" action="{{ route('register.store') }}" class="mt-7" novalidate>
         @csrf

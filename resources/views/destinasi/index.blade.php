@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Jelajahi destinasi | TripPlan')
+@section('judul', 'Jelajahi destinasi - TripPlan')
 
 @section('konten')
     @php
@@ -13,7 +13,7 @@
     <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
             <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Jelajahi destinasi</h1>
-            <p class="mt-2 text-sm text-gray-500">Temukan tempat sesuai minat Anda.</p>
+            <p class="mt-2 text-sm text-gray-500">Cari tempat sesuai minatmu.</p>
         </div>
         <span class="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-terakota">Beragam pilihan
             perjalanan</span>
@@ -77,7 +77,7 @@
         <h2 class="text-2xl font-bold tracking-tight text-gray-900">
             {{ $adaFilter ? 'Hasil pencarian' : 'Populer di Indonesia' }}
         </h2>
-        <p class="text-xs text-gray-500">{{ $destinasi->total() }} destinasi untuk inspirasi perjalanan Anda</p>
+        <p class="text-xs text-gray-500">{{ $destinasi->total() }} destinasi untuk perjalananmu</p>
     </div>
 
     @if ($destinasi->isEmpty())
@@ -102,7 +102,7 @@
                             aria-label="Rating {{ number_format($d->rating, 1) }} dari 5">
                             {{ $bintang($d->rating) }}
                         </p>
-                        <p class="mt-1 text-xs text-gray-500">{{ $d->kategori }} &bull; {{ $d->kota->nama_kota }}</p>
+                        <p class="mt-1 text-xs text-gray-500">{{ $d->kategori }}, {{ $d->kota->nama_kota }}</p>
                     </div>
                 </a>
             @endforeach

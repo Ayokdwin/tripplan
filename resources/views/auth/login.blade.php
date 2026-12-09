@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('judul', 'Masuk | TripPlan')
+@section('judul', 'Masuk - TripPlan')
 @section('judul-panel', 'Perjalanan baru dimulai di sini.')
 @section('subjudul-panel', 'Rencanakan mudah. Jelajahi lebih jauh.')
 
@@ -37,7 +37,7 @@
                 <rect x="3" y="11" width="18" height="11" rx="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
             </svg>
-            <input type="password" id="password" name="password" placeholder="Masukkan kata sandi"
+            <input type="password" id="password" name="password" placeholder="Kata sandi"
                 autocomplete="current-password" required @class([
                     'h-12 w-full rounded-xl border bg-white pl-11 pr-12 text-sm focus:outline-none focus:ring-2',
                     'border-red-600 focus:ring-red-600/20' => $errors->any(),

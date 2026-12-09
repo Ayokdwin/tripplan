@@ -59,7 +59,7 @@
                 <p class="text-lg font-bold text-gray-900">
                     {{ $status === 'semua' ? 'Belum ada pengajuan booking' : 'Tidak ada pengajuan berstatus ' . strtolower($tab[$status]) }}
                 </p>
-                <p class="mt-2 text-sm text-gray-500">Pilih penginapan dari perjalanan Anda untuk mengajukan booking.</p>
+                <p class="mt-2 text-sm text-gray-500">Belum ada booking. Pilih penginapan dari halaman perjalananmu.</p>
                 <a href="{{ route('perjalanan.index') }}"
                     class="mt-5 inline-flex h-11 items-center rounded-xl bg-terakota px-5 text-sm font-semibold text-white hover:bg-terakota-tua">
                     Buka perjalanan saya

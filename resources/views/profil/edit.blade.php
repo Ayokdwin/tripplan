@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Profil | TripPlan')
+@section('judul', 'Profil - TripPlan')
 
 @section('konten')
     @php
@@ -14,7 +14,7 @@
 
     <div>
         <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Profil</h1>
-        <p class="mt-2 text-sm text-gray-500">Kelola informasi pribadi dan keamanan akun Anda.</p>
+        <p class="mt-2 text-sm text-gray-500">Atur data diri dan keamanan akunmu.</p>
     </div>
 
     {{-- Ringkasan akun --}}

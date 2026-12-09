@@ -1,9 +1,15 @@
 @php
-    $menu = [
-        ['label' => 'Jelajahi', 'route' => 'destinasi.index', 'pola' => 'destinasi.*'],
-        ['label' => 'Perjalanan saya', 'route' => 'perjalanan.index', 'pola' => 'perjalanan.*'],
-        ['label' => 'Tersimpan', 'route' => 'tersimpan.index', 'pola' => 'tersimpan.*'],
-    ];
+    $routeRingkasan = Route::has('dashboard') ? 'dashboard' : 'perjalanan.dashboard';
+    $menu = array_values(array_filter([
+        ['label' => 'Beranda', 'route' => 'home', 'aktif' => request()->routeIs('home')],
+        auth()->check()
+            ? ['label' => 'Ringkasan', 'route' => $routeRingkasan, 'aktif' => request()->routeIs('dashboard', 'perjalanan.dashboard')]
+            : null,
+        ['label' => 'Jelajahi', 'route' => 'destinasi.index', 'aktif' => request()->routeIs('destinasi.*')],
+        auth()->check()
+            ? ['label' => 'Perjalanan saya', 'route' => 'perjalanan.index', 'aktif' => request()->routeIs('perjalanan.*') && !request()->routeIs('perjalanan.dashboard')]
+            : null,
+    ]));
 
     $inisial = auth()->check()
         ? \Illuminate\Support\Str::of(auth()->user()->name)
@@ -34,7 +40,7 @@
 
             <ul class="hidden items-center gap-8 md:flex">
                 @foreach ($menu as $item)
-                    @php $aktif = request()->routeIs($item['pola']); @endphp
+                    @php $aktif = $item['aktif']; @endphp
                     <li>
                         <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
                             @class([
@@ -87,23 +93,26 @@
                             <p class="truncate text-sm font-semibold text-gray-900">{{ auth()->user()->name }}</p>
                             <p class="truncate text-xs text-gray-500">{{ auth()->user()->email }}</p>
                         </div>
-                        <a href="{{ route('perjalanan.dashboard') }}"
+                        <a href="{{ Route::has('profil.edit') ? route('profil.edit') : '#' }}"
                             class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50" role="menuitem">
-                            Ringkasan
-                        </a>
-
-                        <a href="{{ route('profil.edit') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
                             Profil
                         </a>
 
+                        @if (!auth()->user()->isAdmin())
+                            <a href="{{ Route::has('booking.index') ? route('booking.index') : '#' }}"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50" role="menuitem">
+                                Pengajuan booking saya
+                            </a>
+                        @endif
+
                         @if (auth()->user()->isAdmin())
-                            <a href="{{ route('admin.dashboard') }}"
-                                class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50">
+                            <a href="{{ Route::has('admin.dashboard') ? route('admin.dashboard') : '#' }}"
+                                class="block px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50" role="menuitem">
                                 Area admin
                             </a>
                         @endif
 
-                        <form method="POST" action="{{ route('logout') }}">
+                        <form method="POST" action="{{ Route::has('logout') ? route('logout') : '#' }}">
                             @csrf
                             <button type="submit"
                                 class="block w-full px-4 py-2.5 text-left text-sm text-terakota hover:bg-gray-50"
@@ -146,8 +155,8 @@
                     <a href="{{ Route::has($item['route']) ? route($item['route']) : '#' }}"
                         @class([
                             'block rounded-lg px-3 py-2 text-sm font-medium',
-                            'bg-orange-50 text-terakota' => request()->routeIs($item['pola']),
-                            'text-gray-600 hover:bg-gray-50' => !request()->routeIs($item['pola']),
+                            'bg-orange-50 text-terakota' => $item['aktif'],
+                            'text-gray-600 hover:bg-gray-50' => !$item['aktif'],
                         ])>
                         {{ $item['label'] }}
                     </a>

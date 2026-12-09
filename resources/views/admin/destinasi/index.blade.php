@@ -95,7 +95,7 @@
                 @foreach ($daftar as $d)
                     <div class="grid items-center gap-2 px-4 py-4 text-sm md:gap-4 {{ $kolom }}">
                         <span class="flex items-center gap-3">
-                            <img src="{{ asset($d->gambar ?? 'images/placeholder.jpg') }}" alt=""
+                            <img src="{{ asset($d->foto ?? 'images/placeholder.jpg') }}" alt=""
                                 class="h-11 w-11 shrink-0 rounded-lg object-cover">
                             <span>
                                 <span class="block font-bold text-gray-900">{{ $d->nama }}</span>

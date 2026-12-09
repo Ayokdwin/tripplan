@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Perjalanan saya | TripPlan')
+@section('judul', 'Perjalanan saya - TripPlan')
 
 @section('konten')
     @php
@@ -59,7 +59,7 @@
                 {{ $status === 'semua' ? 'Belum ada perjalanan' : 'Tidak ada perjalanan berstatus ' . strtolower($tab[$status]) }}
             </p>
             <p class="mx-auto mt-2 max-w-md text-sm text-gray-500">
-                Mulai dari memilih kota tujuan dan mengatur preferensi Anda.
+                Buat yang pertama dengan memilih kota tujuan dan preferensi.
             </p>
             <a href="{{ route('perjalanan.preferensi') }}"
                 class="mt-6 inline-flex h-11 items-center rounded-xl bg-terakota px-5 text-sm font-semibold text-white hover:bg-terakota-tua">
@@ -84,7 +84,7 @@
             </svg>
         </span>
         <div class="min-w-[220px] flex-1">
-            <p class="text-lg font-bold tracking-tight text-gray-900">Ke mana petualangan Anda berikutnya?</p>
+            <p class="text-lg font-bold tracking-tight text-gray-900">Mau ke mana lagi setelah ini?</p>
             <p class="text-sm text-hijau">Temukan tempat favorit baru untuk perjalanan berikutnya.</p>
         </div>
         <a href="{{ route('destinasi.index') }}"

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('judul', 'Preferensi perjalanan | TripPlan')
+@section('judul', 'Preferensi perjalanan - TripPlan')
 
 @section('konten')
     @php
@@ -13,9 +13,9 @@
     @endphp
 
     <div>
-        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Rencanakan perjalanan Anda</h1>
+        <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">Atur rencana perjalananmu</h1>
         <p class="mt-2 text-sm text-gray-500">
-            Ceritakan minat Anda. Kami akan menemukan destinasi sesuai gaya perjalanan Anda.
+            Pilih minatmu untuk dapat rekomendasi destinasi yang cocok.
         </p>
     </div>
 
@@ -31,7 +31,7 @@
 
         {{-- ===== Kartu kiri: formulir ===== --}}
         <section class="rounded-2xl bg-white p-8">
-            <h2 class="text-xl font-bold tracking-tight text-gray-900">Preferensi perjalanan Anda</h2>
+            <h2 class="text-xl font-bold tracking-tight text-gray-900">Preferensi perjalananmu</h2>
             <p class="mt-1 text-xs text-gray-500">Lengkapi isian untuk rekomendasi yang sesuai</p>
 
             <div class="mt-7 grid gap-5 sm:grid-cols-2">
@@ -135,7 +135,7 @@
 
             {{-- Minat --}}
             <fieldset class="mt-6">
-                <legend class="mb-3 text-xs font-semibold text-gray-800">Pengalaman apa yang Anda sukai?</legend>
+                <legend class="mb-3 text-xs font-semibold text-gray-800">Minat perjalananmu</legend>
                 <div class="flex flex-wrap gap-3">
                     @foreach ($semuaMinat as $m)
                         <label class="cursor-pointer">
@@ -170,7 +170,7 @@
 
         {{-- ===== Kartu kanan: ringkasan langsung ===== --}}
         <aside class="rounded-2xl bg-white p-8 lg:sticky lg:top-24">
-            <h2 class="text-xl font-bold tracking-tight text-gray-900">Ringkasan perjalanan Anda</h2>
+            <h2 class="text-xl font-bold tracking-tight text-gray-900">Ringkasan perjalananmu</h2>
             <p class="mt-1 text-xs text-gray-500">Ringkasan sebelum mulai menjelajah</p>
 
             <div class="mt-6 rounded-2xl bg-hijau-muda p-6">
@@ -180,7 +180,7 @@
             </div>
 
             <div class="mt-6">
-                <p class="text-xs font-semibold text-gray-800">Minat Anda</p>
+                <p class="text-xs font-semibold text-gray-800">Minatmu</p>
                 <div id="ringkas-minat" class="mt-3 flex flex-wrap gap-2"></div>
             </div>
 

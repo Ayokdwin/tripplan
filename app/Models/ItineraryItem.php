@@ -12,14 +12,14 @@ class ItineraryItem extends Model
     protected $fillable = [
         'itinerary_id', 'destinasi_id',
         'hari_ke', 'urutan',
-        'jam_tiba', 'jam_selesai', 'waktu_tempuh_menit',
+        'jam_mulai', 'jam_selesai', 'jarak_dari_sebelumnya',
         'terjadwal',
     ];
 
     protected $casts = [
         'hari_ke' => 'integer',
         'urutan' => 'integer',
-        'waktu_tempuh_menit' => 'integer',
+        'jarak_dari_sebelumnya' => 'float',
         'terjadwal' => 'boolean',
     ];
 

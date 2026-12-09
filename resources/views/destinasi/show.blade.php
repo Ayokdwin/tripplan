@@ -30,8 +30,8 @@
     <div class="mt-3">
         <h1 class="text-4xl font-extrabold tracking-tight text-gray-900">{{ $d->nama }}</h1>
         <p class="mt-2 text-sm text-gray-500">
-            {{ $d->kota->nama_kota }}, {{ $d->kota->provinsi }} &bull; {{ $d->kategori }}
-            &bull; <span class="font-semibold text-terakota">&#9733; {{ number_format($d->rating, 1) }} / 5</span>
+            {{ $d->kota->nama_kota }}, {{ $d->kota->provinsi }}, {{ $d->kategori }}
+            (<span class="font-semibold text-terakota">&#9733; {{ number_format($d->rating, 1) }} / 5</span>)
         </p>
     </div>
 
@@ -94,7 +94,7 @@
             {{-- Tambah ke perjalanan --}}
             <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-5">
                 @guest
-                    <p class="text-sm text-gray-600">Masuk untuk menambahkan tempat ini ke perjalanan Anda.</p>
+                    <p class="text-sm text-gray-600">Masuk dulu untuk menyimpan tempat ini ke perjalananmu.</p>
                     <a href="{{ route('login') }}"
                         class="mt-3 inline-flex h-11 items-center rounded-xl bg-terakota px-5 text-sm font-semibold text-white hover:bg-terakota-tua">
                         Masuk
@@ -104,7 +104,7 @@
                 @auth
                     @if ($perjalananKota->isEmpty())
                         <p class="text-sm text-gray-600">
-                            Anda belum punya perjalanan ke {{ $d->kota->nama_kota }}. Buat dulu untuk menambahkan tempat ini.
+                            Kamu belum punya perjalanan ke {{ $d->kota->nama_kota }}. Buat dulu.
                         </p>
                         <a href="{{ route('perjalanan.preferensi', ['kota' => $d->kota_id]) }}"
                             class="mt-3 inline-flex h-11 items-center rounded-xl bg-terakota px-5 text-sm font-semibold text-white hover:bg-terakota-tua">
@@ -148,7 +148,7 @@
 
         {{-- ===== Kanan: peta ===== --}}
         <aside>
-            <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white">
+            <div class="relative z-0 overflow-hidden rounded-2xl border border-gray-200 bg-white">
                 <div id="peta-detail" class="h-[240px] w-full" role="img" aria-label="Peta lokasi {{ $d->nama }}">
                 </div>
             </div>

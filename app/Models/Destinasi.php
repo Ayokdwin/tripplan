@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -14,7 +13,7 @@ class Destinasi extends Model
 
     protected $fillable = [
         'kota_id', 'nama', 'kategori', 'deskripsi', 'latitude', 'longitude',
-        'harga_tiket', 'jam_buka', 'jam_tutup', 'durasi_kunjungan', 'rating', 'gambar',
+        'harga_tiket', 'jam_buka', 'jam_tutup', 'durasi_kunjungan', 'rating', 'foto',
     ];
 
     protected $casts = [
