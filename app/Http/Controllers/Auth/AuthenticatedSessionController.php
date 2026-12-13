@@ -39,6 +39,12 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
+        $intendedUrl = redirect()->getIntendedUrl();
+
+        if (str_starts_with($intendedUrl ?? '', route('perjalanan.preferensi').'?')) {
+            return redirect()->intended();
+        }
+
         return redirect()->route('perjalanan.dashboard');
     }
 
